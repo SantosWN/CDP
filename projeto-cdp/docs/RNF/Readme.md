@@ -17,6 +17,7 @@ Cada requisito apresenta sua **Identificação**, **Descrição**, **User Story 
 | **RNF05** | Operação Híbrida | Resiliência / Disponibilidade | Usar online e salvar offline | API Render prioritária com fallback para IndexedDB/SQLite local. |
 | **RNF06** | Manutenibilidade | Arquitetura | Manter e evoluir código facilmente | Separação frontend/backend, migrações SQL e suporte a `.env`. |
 | **RNF07** | Integridade de Dados | Consistência Financeira | Confiança total nos valores e cálculos | Valores salvos em centavos (inteiros), validação de positivos e FKs. |
+| **RNF08** | Portabilidade & PWA| Mobile First  | Aplicação se adapta a qualquer dispositivo | Garantir a execução do sistema em qualquer navegador web moderno e permitir a instalação como PWA em dispositivos móveis |
 
 <br/>
 
@@ -28,3 +29,4 @@ Cada requisito apresenta sua **Identificação**, **Descrição**, **User Story 
 - <a href="./RNF - 05. Operação Híbrida l Tratamento de Indisponibilidade (Online l Offline).md">RNF - 05</a>
 - <a href="./RNF - 06. Manutenibilidade & Arquitetura..md">RNF - 06</a>
 - <a href="./RNF - 07. Integridade de Dados i Regras Financeiras.md">RNF - 07</a>
+- <a href="./RNF - 08. Portabilidade & PWA.md">RNF - 08</a>
