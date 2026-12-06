@@ -1,4 +1,4 @@
-# Regras de Negócio (RN) — CDP
+# Regras de Negócio (RN) — CONTROLE DE DESPESAS PESSOAL - (CDP)
 
 > Sistema de Controle de Despesas Pessoais — Web e Mobile Web
 
