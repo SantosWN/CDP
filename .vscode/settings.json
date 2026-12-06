@@ -1,0 +1,12 @@
+{
+    "sqltools.useNodeRuntime": true,
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "database": "${workspaceFolder:CDP}/projeto-cdp/database/cdp_local.db",
+            "name": "CDP",
+            "group": "CDP"
+        }
+    ]
+}
