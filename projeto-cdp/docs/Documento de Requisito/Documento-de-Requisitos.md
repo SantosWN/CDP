@@ -1,6 +1,6 @@
 # Documento de Requisitos — CDP (Controle De Despesas)
 
-**Status:** Em elaboração | **Versão:** 1.0 | **Data:** 04/12/2026  
+**Status:** Em elaboração | **Versão:** 2.0 | **Data:** 04/12/2026  
 **Autor(es):** Washington Souza | **Responsável (PO / Orientador):** Robson Barbosa Souza
 
 ---
