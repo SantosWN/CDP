@@ -1,57 +1,64 @@
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
 import { authRepository, type AuthUser } from '../services/auth'
 
-type UseLoginOptions = {
-  initialMessage?: string
-  onAuthenticated: (user: AuthUser) => void
-}
+export function useLogin(onSuccess?: (user: AuthUser) => void) {
+  const [isRegisterMode, setIsRegisterMode] = useState(false)
+  const [nome, setNome] = useState('')
+  const [email, setEmail] = useState('')
+  const [senha, setSenha] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
 
-export function useLogin({ initialMessage = '', onAuthenticated }: UseLoginOptions) {
-  const [mode, setMode] = useState<'signIn' | 'register'>('signIn')
-  const [message, setMessage] = useState(initialMessage)
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  function toggleMode() {
+    setIsRegisterMode((prev) => !prev)
+    setErrorMessage('')
+  }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setMessage('')
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    setErrorMessage('')
 
-    const formData = new FormData(event.currentTarget)
-    const email = String(formData.get('email'))
-    const password = String(formData.get('password'))
-    const name = String(formData.get('name') ?? '').trim()
-
-    if (mode === 'register' && password !== formData.get('passwordConfirmation')) {
-      setMessage('As senhas não coincidem.')
+    if (!email || !senha) {
+      setErrorMessage('Preencha email e senha.')
       return
     }
 
-    setIsSubmitting(true)
+    if (isRegisterMode && !nome) {
+      setErrorMessage('Preencha seu nome para criar a conta.')
+      return
+    }
+
+    setLoading(true)
+
     try {
-      const user = mode === 'register'
-        ? await authRepository.register(name, email, password)
-        : await authRepository.signIn(email, password)
-      onAuthenticated(user)
-    } catch (error) {
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : 'Não foi possível concluir a autenticação. Tente novamente.',
-      )
-    } finally {
-      setIsSubmitting(false)
+      let user: AuthUser
+      if (isRegisterMode) {
+        user = await authRepository.signUp(nome, email, senha)
+      } else {
+        user = await authRepository.signIn(email, senha)
+      }
+
+      setLoading(false)
+      if (onSuccess) {
+        onSuccess(user)
+      }
+    } catch (err: any) {
+      setLoading(false)
+      setErrorMessage(err.message || 'Ocorreu um erro ao autenticar. Tente novamente.')
     }
   }
 
-  function toggleMode() {
-    setMode((currentMode) => currentMode === 'signIn' ? 'register' : 'signIn')
-    setMessage('')
-  }
-
   return {
-    mode,
-    message,
-    isSubmitting,
-    handleSubmit,
+    isRegisterMode,
+    nome,
+    email,
+    senha,
+    loading,
+    errorMessage,
+    setNome,
+    setEmail,
+    setSenha,
     toggleMode,
+    handleSubmit,
   }
 }
