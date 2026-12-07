@@ -97,7 +97,7 @@ function App() {
 
   useEffect(() => {
     if (!currentUser) return
-    const userId = currentUser.id
+    const userId = String(currentUser.id)
     let active = true
 
     async function refreshDashboard(syncPending: boolean) {
@@ -186,7 +186,7 @@ function App() {
     )
   }
 
-  const userId = currentUser.id
+  const userId = String(currentUser.id)
 
   async function addTransaction(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()

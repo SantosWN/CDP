@@ -9,10 +9,15 @@ type LoginProps = {
 }
 
 function Login({ initialMessage = '', onAuthenticated }: LoginProps) {
-  const { mode, message, isSubmitting, handleSubmit, toggleMode } = useLogin({
-    initialMessage,
-    onAuthenticated,
-  })
+  const {
+    isRegisterMode,
+    errorMessage: message,
+    loading: isSubmitting,
+    handleSubmit,
+    toggleMode,
+  } = useLogin(onAuthenticated)
+
+  const mode = isRegisterMode ? 'register' : 'signIn'
 
   return (
     <div className="login-layout">
@@ -94,7 +99,9 @@ function Login({ initialMessage = '', onAuthenticated }: LoginProps) {
                 ? 'Entrar'
                 : 'Criar conta'}
           </button>
-          {message && <p className="login-message" role="alert">{message}</p>}
+          {(message || initialMessage) && (
+            <p className="login-message" role="alert">{message || initialMessage}</p>
+          )}
         </form>
         <div className="login-footer">
           <span>
