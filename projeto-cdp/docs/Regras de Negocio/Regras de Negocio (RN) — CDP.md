@@ -1,8 +1,11 @@
 # Regras de Negócio (RN) — CONTROLE DE DESPESAS PESSOAL - (CDP)
 
 > Sistema de Controle de Despesas Pessoais — Web e Mobile Web
+    As regras de negócio (RN) definem as condições, restrições e cálculos que o sistema CDP — Controle de Despesas Pessoais deve respeitar independentemente da camada em que forem implementadas (frontend, API ou banco de dados). Elas traduzem para a prática técnica as decisões de produto tomadas no planejamento do projeto, servindo como referência única tanto para quem desenvolve quanto para quem revisa ou testa o sistema.
+    Cada regra é documentada em um arquivo próprio — e não apenas em uma tabela resumida — para que a descrição, a forma de aplicação técnica e os critérios de verificação de cada uma possam ser detalhados sem sobrecarregar este índice. Isso também facilita o versionamento individual de cada regra ao longo da evolução do projeto.
 
-Cada regra de negócio está documentada em um arquivo separado.
+Use a tabela abaixo para navegar até a regra desejada, ou a tabela de resumo por categoria para entender rapidamente em qual camada da aplicação (frontend, backend ou banco) cada regra é validada.
+
 
 | ID | Arquivo | Resumo |
 |---|---|---|
