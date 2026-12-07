@@ -12,7 +12,7 @@ Cada regra de negócio está documentada em um arquivo separado.
 | RN04 | <a href="../Regras de Negocio/RN/RN - 04. Calculo de Saldo.md"> [RN - 04. Cálculo de Saldo.md] </a>| Saldo = Receitas − Despesas |
 | RN05 | <a href="../Regras de Negocio/RN/RN - 05. Seguranca de Senhas.md"> [RN - 05. Segurança de Senhas.md] </a> | Senhas nunca são armazenadas em texto puro |
 | RN06 | <a href="../Regras de Negocio/RN/RN - 06. Fila Offline.md"> [RN - 06. Fila Offline.md] </a>| Registros offline recebem status "Pendente" |
-| RN07 | <A href="../Regras de Negocio/RN/RN - 07. Tratamento de Sincronizacao.md">[RN - 07. Tratamento de Sincronização.md]  </a>| Evita duplicatas e trata falhas na sincronização |
+| RN07 | <a href="../Regras de Negocio/RN/RN - 07. Tratamento de Sincronizacao.md">[RN - 07. Tratamento de Sincronização.md]</a>| Evita duplicatas e trata falhas na sincronização |
 
 ## Resumo por categoria
 
