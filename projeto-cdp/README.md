@@ -2,6 +2,68 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Estrutura das pastas
+
+```text
+projeto-cdp/
+├── database/
+│   ├── cdp_local.db
+│   ├── init_db.py
+│   ├── schema-cdp.sql
+│   └── Mapa-do-Banco-de-Dados-CDP.md
+├── docs/
+│   ├── Arquitetura/
+│   │   ├── ADR/
+│   │   │   ├── ADR - 00. Documento-de-ADRs.md
+│   │   │   ├── ADR - 01. Arquitetura Híbrida Online-First com Fallback Offline Local.md
+│   │   │   ├── ADR - 02. Escolha da Stack Frontend (React + Vite + Bootstrap).md
+│   │   │   ├── ADR - 03. Distribuição via Web Responsiva e Mobile Web (PWA).md
+│   │   │   ├── ADR - 04. Escolha da API REST Backend (Node.js 24 LTS + Express).md
+│   │   │   ├── ADR - 05. Estratégia de Bancos Relacionais (MySQL em Nuvem e SQLite Local).md
+│   │   │   ├── ADR - 06. Armazenamento Offline no Cliente via IndexedDB.md
+│   │   │   ├── ADR - 07. Garantia de Idempotência e Sincronização via UUIDs.md
+│   │   │   ├── ADR - 08. Autenticação e Segurança (bcrypt + JWT + Isolamento por Usuário).md
+│   │   │   ├── ADR - 09. Armazenamento Monetário em Valores Inteiros (Centavos).md
+│   │   │   ├── ADR - 10. Hospedagem e Deploy Contínuo no Render (sem Docker).md
+│   │   │   ├── ADR - 11. Estrutura Modular do Repositório e Padronização TypeScrip.md
+│   │   │   └── ADR - 12. Remoção de Ferramentas Nativas (Android Studio, SDK e Capacitor).md
+│   │   ├── Arquitetura.md
+│   │   └── arquitetura.png
+│   ├── Documento de Requisito/
+│   │   └── Documento-de-Requisitos.md
+│   └── RNF/
+│       ├── RNF - 01. Segurança & Autenticação.md
+│       ├── RNF - 02. Usabilidade & Interface.md
+│       ├── RNF - 03. Responsividade.md
+│       ├── RNF - 04. Desempenho & Otimização.md
+│       ├── RNF - 05. Operação Híbrida l Tratamento de Indisponibilidade (Online l Offline).md
+│       ├── RNF - 06. Manutenibilidade & Arquitetura..md
+│       ├── RNF - 07. Integridade de Dados i Regras Financeiras.md
+│       ├── RNF - 08. Portabilidade & PWA.md
+│       └── Readme.md
+├── public/
+│   ├── favicon 64x64.ico
+│   └── favicon_what 64x64.ico
+├── src/
+│   ├── components/
+│   │   ├── footer.tsx
+│   │   └── login.tsx
+│   ├── App.css
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package.json
+├── package-lock.json
+├── README.md
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts
+```
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

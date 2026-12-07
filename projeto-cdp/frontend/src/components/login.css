@@ -1,0 +1,288 @@
+.login-layout {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+}
+
+.login-layout::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgb(249 115 22 / 12%), transparent 36%),
+    #f8fafc;
+  content: "";
+}
+
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex: 1;
+  box-sizing: border-box;
+  padding: 28px 16px;
+  place-items: center;
+}
+
+.login-card {
+  box-sizing: border-box;
+  width: min(440px, 100%);
+  padding: 38px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgb(15 23 42 / 8%);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.login-brand-name {
+  font-size: 48px;
+}
+
+.login-brand-icon {
+  display: block;
+  width: 80px;
+  height: 80px;
+  flex: 0 0 80px;
+  object-fit: contain;
+}
+
+.login-brand-accent {
+  color: var(--accent);
+}
+
+.login-intro {
+  margin: 38px 0 26px;
+}
+
+.login-kicker {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-align: center;
+}
+
+.login-intro h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-align: center;
+  
+}
+
+.login-intro > p:last-child {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.login-form {
+  display: grid;
+  gap: 18px;
+}
+
+.login-field {
+  display: grid;
+  gap: 6px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.login-field input:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent-bg);
+}
+
+.login-submit-button {
+  min-height: 46px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  transition: filter 0.15s ease;
+}
+
+.login-submit-button:hover {
+  filter: brightness(0.92);
+}
+
+.login-submit-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.login-message {
+  margin: -4px 0 0;
+  color: #9a3412;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.login-footer {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #f1f5f9;
+  color: #94a3b8;
+  font-size: 12px;
+  text-align: center;
+}
+
+.login-demo-link {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-storage-note {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.login-card > .app-footer {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  margin: 24px -38px -38px;
+  padding: 14px 20px;
+  border-radius: 0 0 16px 16px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.login-card > .app-footer .footer-authors {
+  justify-content: center;
+  gap: 4px 8px;
+}
+
+@media (max-width: 640px) {
+  .login-page {
+    min-height: 0;
+    padding: 20px 16px;
+  }
+
+  .login-card {
+    padding: 28px 20px;
+  }
+
+  .login-brand-icon {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+  }
+
+  .login-brand-name {
+    font-size: clamp(34px, 11vw, 42px);
+  }
+
+  .login-intro {
+    margin: 28px 0 22px;
+  }
+
+  .login-intro h1 {
+    font-size: 26px;
+  }
+
+  .login-card > .app-footer {
+    margin: 20px -20px -28px;
+    padding: 12px 16px;
+  }
+}
+
+@media (max-height: 720px) {
+  .login-page {
+    padding-block: 10px;
+  }
+
+  .login-card {
+    padding: 20px 24px;
+  }
+
+  .login-brand-icon {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+  }
+
+  .login-brand-name {
+    font-size: 36px;
+  }
+
+  .login-intro {
+    margin: 16px 0 14px;
+  }
+
+  .login-intro h1 {
+    font-size: 24px;
+  }
+
+  .login-form {
+    gap: 12px;
+  }
+
+  .login-field input {
+    min-height: 38px;
+  }
+
+  .login-submit-button {
+    min-height: 40px;
+  }
+
+  .login-footer {
+    gap: 6px;
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+
+  .login-layout .login-card > .app-footer {
+    gap: 4px;
+    margin: 18px -24px -20px;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .login-layout .login-card > .app-footer .footer-authors {
+    gap: 4px 8px;
+  }
+}
+
