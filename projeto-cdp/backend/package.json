@@ -1,6 +1,9 @@
 {
   "name": "cdp-backend",
   "version": "2.0.0",
+  "engines": {
+    "node": "20.x"
+  },
   "description": "Backend Híbrido Node.js/Express para o CDP (Controle De Despesas)",
   "main": "server.js",
   "scripts": {

@@ -1,0 +1,8 @@
+.balance-value {
+  color: #0f172a;
+}
+
+.balance-icon {
+  background: var(--accent-bg);
+  color: var(--accent);
+}

@@ -1,0 +1,57 @@
+.history-heading,
+.transaction-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.transaction-list {
+  display: grid;
+  gap: 0;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transaction-row {
+  min-height: 64px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 14px;
+}
+
+.transaction-description {
+  display: grid;
+  gap: 5px;
+}
+
+.transaction-description strong {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.transaction-description span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .history-heading,
+  .transaction-row {
+    align-items: flex-start;
+  }
+
+  .transaction-row {
+    padding: 12px 0;
+  }
+
+  .transaction-row > strong {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .transaction-row {
+    flex-direction: column;
+  }
+}
