@@ -8,5 +8,6 @@
             "name": "CDP",
             "group": "CDP"
         }
-    ]
+    ],
+    "python.terminal.useEnvFile": true
 }
