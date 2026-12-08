@@ -5,7 +5,7 @@ const copyrightYear = new Date().getFullYear()
 function Footer() {
   return (
     <footer className="app-footer">
-      <span>© {copyrightYear} FinançasOne. Todos os direitos reservados.</span>
+      <span>© {copyrightYear} Controle de Despesas Pessoal. Todos os direitos reservados.</span>
       <div className="footer-authors">
         <span>Desenvolvido por:</span>
         <a href="https://github.com/robertdouglasaimon" target="_blank" rel="noreferrer">
