@@ -2,13 +2,24 @@ const db = require('../config/database');
 
 async function listar(req, res) {
   try {
-    const usuarioId = req.user.id;
-    const sql = `
-      SELECT * FROM categorias 
-      WHERE usuario_id IS NULL OR usuario_id = ? 
-      ORDER BY tipo ASC, nome ASC
+    const userId = req.user.id;
+    const { tipo } = req.query;
+
+    let sql = `
+      SELECT id, usuario_id, nome, tipo, icone, cor
+      FROM categorias
+      WHERE (usuario_id IS NULL OR usuario_id = ?)
     `;
-    const categorias = await db.query(sql, [usuarioId]);
+    const params = [userId];
+
+    if (tipo === 'despesa' || tipo === 'receita') {
+      sql += ' AND tipo = ?';
+      params.push(tipo);
+    }
+
+    sql += ' ORDER BY usuario_id IS NULL DESC, nome ASC';
+
+    const categorias = await db.query(sql, params);
     return res.json({ categorias });
   } catch (error) {
     console.error('[CDP CategoriaController Listar Error]:', error);
@@ -18,34 +29,36 @@ async function listar(req, res) {
 
 async function criar(req, res) {
   try {
-    const usuarioId = req.user.id;
-    const { nome, tipo, icone, cor } = req.body;
+    const userId = req.user.id;
+    const nome = (req.body.nome ?? '').trim();
+    const tipo = (req.body.tipo ?? '').trim().toLowerCase();
+    const icone = (req.body.icone ?? 'tag').trim();
+    const cor = (req.body.cor ?? '#64748b').trim();
 
-    if (!nome || !tipo) {
-      return res.status(400).json({ error: 'Nome e tipo são obrigatórios.' });
+    if (!nome) {
+      return res.status(400).json({ error: 'O nome da categoria é obrigatório.' });
     }
 
-    if (!['receita', 'despesa'].includes(tipo)) {
-      return res.status(400).json({ error: 'O tipo deve ser "receita" ou "despesa".' });
+    if (tipo !== 'despesa' && tipo !== 'receita') {
+      return res.status(400).json({ error: 'O tipo deve ser "despesa" ou "receita".' });
     }
 
     const result = await db.query(
       'INSERT INTO categorias (usuario_id, nome, tipo, icone, cor) VALUES (?, ?, ?, ?, ?)',
-      [usuarioId, nome.trim(), tipo, icone || 'tag', cor || '#6c757d']
+      [userId, nome, tipo, icone, cor]
     );
 
-    const newId = result.insertId || (result[0] && result[0].insertId);
+    const insertId = result.insertId || (result[0] && result[0].insertId);
 
     return res.status(201).json({
-      message: 'Categoria personalizada criada com sucesso!',
       categoria: {
-        id: newId,
-        usuario_id: usuarioId,
-        nome: nome.trim(),
+        id: insertId,
+        usuario_id: userId,
+        nome,
         tipo,
-        icone: icone || 'tag',
-        cor: cor || '#6c757d'
-      }
+        icone,
+        cor,
+      },
     });
   } catch (error) {
     console.error('[CDP CategoriaController Criar Error]:', error);
@@ -55,5 +68,5 @@ async function criar(req, res) {
 
 module.exports = {
   listar,
-  criar
+  criar,
 };

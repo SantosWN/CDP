@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react'
 import { authRepository, type AuthUser } from '../services/auth'
+import {
+  clearSessionStorage,
+  hasActiveSession,
+  installSessionGuard,
+} from '../services/sessionGuard'
 
 export function useAuthSession() {
   const [currentUser, setCurrentUser] = useState<AuthUser | null>()
@@ -7,17 +12,39 @@ export function useAuthSession() {
 
   useEffect(() => {
     let active = true
+
+    const syncSessionState = () => {
+      if (!active) return
+      if (!hasActiveSession()) {
+        setCurrentUser(null)
+      }
+    }
+
     const handleUnauthorized = () => {
+      if (!active) return
+      clearSessionStorage()
       setCurrentUser(null)
       setAuthMessage('Sua sessão expirou. Entre novamente.')
     }
+
     window.addEventListener('cdp:unauthorized', handleUnauthorized)
-    authRepository.getCurrentUser()
+    const uninstallGuard = installSessionGuard(syncSessionState)
+
+    authRepository
+      .getCurrentUser()
       .then((user) => {
-        if (active) setCurrentUser(user)
+        if (!active) return
+        if (!user && !hasActiveSession()) {
+          setCurrentUser(null)
+          return
+        }
+        setCurrentUser(user)
       })
       .catch(() => {
-        if (active) {
+        if (!active) return
+        if (!hasActiveSession()) {
+          setCurrentUser(null)
+        } else {
           setAuthMessage('Não foi possível carregar a sessão. Entre novamente.')
           setCurrentUser(null)
         }
@@ -26,6 +53,7 @@ export function useAuthSession() {
     return () => {
       active = false
       window.removeEventListener('cdp:unauthorized', handleUnauthorized)
+      uninstallGuard()
     }
   }, [])
 
@@ -37,9 +65,12 @@ export function useAuthSession() {
   async function handleSignOut() {
     try {
       await authRepository.signOut()
-      setCurrentUser(null)
     } catch {
-      setAuthMessage('Não foi possível encerrar a sessão. Tente novamente.')
+      // Mesmo se o signOut remoto/async falhar, garantimos a limpeza local
+    } finally {
+      clearSessionStorage()
+      setAuthMessage('')
+      setCurrentUser(null)
     }
   }
 

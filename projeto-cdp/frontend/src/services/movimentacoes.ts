@@ -1,5 +1,21 @@
-import { apiRequest } from './api'
+import * as apiModule from './api'
 import type { PendingMovement } from './offlineDb'
+
+type ApiRequest = <T>(endpoint: string, options?: RequestInit) => Promise<T>
+
+function apiRequest<T>(endpoint: string, options?: RequestInit): Promise<T> {
+  const module = apiModule as unknown as {
+    apiRequest?: ApiRequest
+    default?: ApiRequest
+  }
+  const request = module.apiRequest ?? module.default
+
+  if (!request) {
+    throw new Error('O módulo api não exporta uma função de requisição')
+  }
+
+  return request<T>(endpoint, options)
+}
 
 export type Category = {
   id: number

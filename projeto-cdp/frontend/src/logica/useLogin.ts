@@ -6,12 +6,15 @@ export function useLogin(onSuccess?: (user: AuthUser) => void) {
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
+  const [confirmarSenha, setConfirmarSenha] = useState('')
   const [loading, setLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
 
   function toggleMode() {
     setIsRegisterMode((prev) => !prev)
     setErrorMessage('')
+    setSenha('')
+    setConfirmarSenha('')
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -23,9 +26,15 @@ export function useLogin(onSuccess?: (user: AuthUser) => void) {
       return
     }
 
-    if (isRegisterMode && !nome) {
-      setErrorMessage('Preencha seu nome para criar a conta.')
-      return
+    if (isRegisterMode) {
+      if (!nome.trim()) {
+        setErrorMessage('Preencha seu nome para criar a conta.')
+        return
+      }
+      if (senha !== confirmarSenha) {
+        setErrorMessage('As senhas não coincidem.')
+        return
+      }
     }
 
     setLoading(true)
@@ -53,11 +62,13 @@ export function useLogin(onSuccess?: (user: AuthUser) => void) {
     nome,
     email,
     senha,
+    confirmarSenha,
     loading,
     errorMessage,
     setNome,
     setEmail,
     setSenha,
+    setConfirmarSenha,
     toggleMode,
     handleSubmit,
   }

@@ -44,7 +44,6 @@
 | **RF-10** | suportar instalação como PWA (Progressive Web App) em dispositivos móveis | Should | Manifesto `manifest.json` e Service Worker ativos permitindo "Adicionar à Tela Inicial". |
 | **RF-11** | permitir operação offline salvando lançamentos localmente quando a API estiver inacessível | Must | Em queda de conexão, o lançamento é gravado no IndexedDB com status 'Pendente' sem erro para o usuário. |
 | **RF-12** | executar sincronização híbrida enviando a fila offline para a API online no Render ao reconectar | Must | A fila local é transmitida via HTTP para o MySQL no Render sem duplicação de lançamentos (validação por UUID). |
-| **RF-13** | apresentar relatórios gráficos de distribuição financeira por categoria | Could | Gráfico visual (ex: pizza ou barras) demonstrando o percentual de gastos por categoria no mês. |
 
 ### Regras de Negócio Associadas (RN)
 
@@ -76,69 +75,212 @@
 
 ## 5. User Stories
 
+
 ### US-01 — Autenticação de Usuário
-* **Como** usuário do sistema,  
-* **Eu quero** criar uma conta e realizar login com e-mail e senha,  
-* **Para que** eu possa acessar um ambiente reservado e gerenciar minhas finanças de forma segura.  
-* **Critérios de Aceitação (Given/When/Then):**  
-  * **Given** que informo um e-mail válido e uma senha com no mínimo 6 caracteres no formulário de cadastro,  
-  * **When** eu submeto o formulário de cadastro,  
-  * **Then** o sistema gera o hash da senha com `bcrypt`, salva o registro no banco de dados e me redireciona para a tela de login.  
-  * **Given** que estou na tela de login com credenciais corretas,  
-  * **When** clico em "Entrar",  
-  * **Then** o sistema retorna um token de sessão `JWT` e me direciona para o Dashboard.  
-* **Prioridade:** Must | **Pontos:** 5 | **DoD:** Rotas de autenticação testadas na API, token salvo na sessão, lint sem erros.
+
+* **Como** usuário do sistema,
+* **Eu quero** criar uma conta e realizar login com e-mail e senha,
+* **Para que** eu possa acessar um ambiente reservado e gerenciar minhas finanças de forma segura.
+* **Critérios de Aceitação (Given/When/Then):**
+  * **Given** que informo um e-mail válido e uma senha com no mínimo 6 caracteres no formulário de cadastro,
+  * **When** submeto o formulário de cadastro,
+  * **Then** o sistema valida os dados, gera o hash da senha com `bcrypt`, salva o registro no banco de dados e permite que eu realize o login.
+  * **Given** que estou na tela de login com credenciais corretas,
+  * **When** clico em "Entrar",
+  * **Then** o sistema retorna um token de sessão `JWT` e me direciona para o Dashboard.
+* **Prioridade:** Must | **Pontos:** 5 | **DoD:** Rotas de autenticação testadas na API, senha armazenada com hash, token JWT funcionando e lint sem erros.
 
 ---
 
-### US-02 — Registrar Lançamento Financeiro
-* **Como** usuário autenticado,  
-* **Eu quero** cadastrar uma nova receita ou despesa informando valor, data, descrição e categoria,  
-* **Para que** eu possa manter o registro atualizado dos meus ganhos e gastos.  
-* **Critérios de Aceitação (Given/When/Then):**  
-  * **Given** que estou no Dashboard e clico em "Novo Lançamento",  
-  * **When** preencho o tipo ("Despesa"), descrição ("Supermercado"), valor (R$ 150,00), data ("04/12/2026") e categoria ("Alimentação") e confirmo,  
-  * **Then** o sistema valida o valor positivo, converte o valor para 15000 centavos, grava no banco e atualiza instantaneamente o saldo do mês.  
-* **Prioridade:** Must | **Pontos:** 3 | **DoD:** Formulário validado em React, endpoint `POST /api/movimentacoes` integrado, saldo recalcula.
+### US-02 — Cadastro de Lançamentos Financeiros
+
+* **Como** usuário autenticado,
+* **Eu quero** cadastrar receitas e despesas informando valor, descrição, data e categoria,
+* **Para que** eu possa registrar minhas movimentações financeiras e manter meu controle atualizado.
+* **Critérios de Aceitação (Given/When/Then):**
+  * **Given** que estou autenticado no sistema e acesso o formulário de lançamento,
+  * **When** informo os dados obrigatórios e confirmo o cadastro,
+  * **Then** o sistema valida as informações e salva a movimentação vinculada à minha conta.
+  * **Given** que informo um valor igual ou menor que zero,
+  * **When** tento cadastrar a movimentação,
+  * **Then** o sistema impede o cadastro e apresenta uma mensagem informando que o valor deve ser positivo.
+* **Prioridade:** Must | **Pontos:** 5 | **DoD:** Cadastro de receitas e despesas funcionando, validações implementadas e dados persistidos corretamente.
 
 ---
 
-### US-03 — Consultar e Filtrar Movimentações
-* **Como** usuário autenticado,  
-* **Eu quero** visualizar meu histórico de lançamentos e filtrar por mês ou palavra-chave,  
-* **Para que** eu possa analisar meus gastos passados e encontrar lançamentos específicos.  
-* **Critérios de Aceitação (Given/When/Then):**  
-  * **Given** que estou na tela de histórico de movimentações,  
-  * **When** seleciono o mês "Dezembro/2026" ou digito "Mercado" no campo de busca,  
-  * **Then** a lista exibe apenas os registros que correspondem ao filtro aplicado e pertencem ao meu usuário.  
-* **Prioridade:** Should | **Pontos:** 3 | **DoD:** Componente de busca e filtro por data funcionais, paginação/listagem responsiva.
+### US-03 — Consulta de Movimentações Financeiras
+
+* **Como** usuário autenticado,
+* **Eu quero** visualizar minhas receitas e despesas cadastradas,
+* **Para que** eu possa acompanhar minhas movimentações financeiras.
+* **Critérios de Aceitação (Given/When/Then):**
+  * **Given** que estou autenticado e possuo movimentações cadastradas,
+  * **When** acesso a tela de movimentações,
+  * **Then** o sistema apresenta somente os registros vinculados à minha conta.
+  * **Given** que ainda não possuo movimentações cadastradas,
+  * **When** acesso a tela de movimentações,
+  * **Then** o sistema apresenta uma mensagem informando que não existem registros.
+* **Prioridade:** Must | **Pontos:** 3 | **DoD:** Listagem funcionando, dados separados por usuário e consulta testada na API.
 
 ---
 
-### US-04 — Acesso e Instalação PWA
-* **Como** usuário mobile,  
-* **Eu quero** adicionar o CDP na tela inicial do meu smartphone como aplicativo web (PWA),  
-* **Para que** eu possa abri-lo com um toque direto sem precisar digitar o endereço no navegador toda vez.  
-* **Critérios de Aceitação (Given/When/Then):**  
-  * **Given** que estou acessando o sistema pelo navegador do meu celular (Android ou iOS),  
-  * **When** o navegador identifica o manifesto PWA e o Service Worker ativos,  
-  * **Then** o sistema disponibiliza o botão/prompt "Adicionar à Tela Inicial" e cria o atalho com o ícone oficial do CDP.  
-* **Prioridade:** Should | **Pontos:** 3 | **DoD:** `manifest.json` validado, Service Worker registrado, teste em Chrome Mobile e Safari.
+### US-04 — Edição de Movimentações Financeiras
+
+* **Como** usuário autenticado,
+* **Eu quero** editar os dados de uma receita ou despesa cadastrada,
+* **Para que** eu possa corrigir informações ou atualizar meus registros financeiros.
+* **Critérios de Aceitação (Given/When/Then):**
+  * **Given** que possuo uma movimentação cadastrada,
+  * **When** seleciono a opção de editar e altero suas informações,
+  * **Then** o sistema valida os dados e atualiza o registro.
+  * **Given** que tento editar uma movimentação pertencente a outro usuário,
+  * **When** envio a solicitação de alteração,
+  * **Then** o sistema impede a operação e não modifica o registro.
+* **Prioridade:** Should | **Pontos:** 3 | **DoD:** Edição funcionando, validações implementadas e autorização verificada na API.
 
 ---
 
-### US-05 — Operação e Sincronização Offline
-* **Como** usuário sem conexão de internet,  
-* **Eu quero** cadastrar uma despesa normalmente e ter a garantia de que ela será enviada quando eu reconectar,  
-* **Para que** eu não perca o registro de uma compra feita em locais sem sinal.  
-* **Critérios de Aceitação (Given/When/Then):**  
-  * **Given** que meu dispositivo está offline (sem sinal de internet ou API indisponível),  
-  * **When** eu confirmo um novo lançamento de despesa no sistema,  
-  * **Then** o sistema grava a movimentação no IndexedDB local com status `'Pendente'` e exibe o aviso "Salvo no dispositivo (Modo Offline)".  
-  * **Given** que a conexão com a internet é restabelecida,  
-  * **When** o Service Worker/módulo de sincronização detecta o evento de reconexão online,  
-  * **Then** a fila local é transmitida para a API no Render, grava os registros no MySQL, limpa o IndexedDB e atualiza os status sem duplicar registros.  
-* **Prioridade:** Must | **Pontos:** 8 | **DoD:** Módulo IndexedDB testado, tratamento de eventos `online`/`offline`, envio em lote com UUID único.
+### US-05 — Exclusão de Movimentações Financeiras
+
+* **Como** usuário autenticado,
+* **Eu quero** excluir receitas e despesas cadastradas,
+* **Para que** eu possa remover registros incorretos ou que não sejam mais necessários.
+* **Critérios de Aceitação (Given/When/Then):**
+  * **Given** que possuo uma movimentação cadastrada,
+  * **When** seleciono a opção de excluir e confirmo a ação,
+  * **Then** o sistema remove o registro e atualiza a listagem.
+  * **Given** que seleciono a opção de excluir uma movimentação,
+  * **When** o sistema solicita confirmação,
+  * **Then** a exclusão somente é realizada após minha confirmação.
+* **Prioridade:** Should | **Pontos:** 2 | **DoD:** Exclusão funcionando, confirmação implementada e registros atualizados corretamente.
+
+---
+
+### US-06 — Resumo Financeiro Mensal
+
+* **Como** usuário autenticado,
+* **Eu quero** visualizar um resumo mensal das minhas receitas, despesas e saldo,
+* **Para que** eu possa acompanhar minha situação financeira e entender meus resultados.
+* **Critérios de Aceitação (Given/When/Then):**
+  * **Given** que possuo receitas e despesas cadastradas,
+  * **When** acesso o Dashboard e seleciono um mês,
+  * **Then** o sistema apresenta o total de receitas, o total de despesas e o saldo do período.
+  * **Given** que o sistema calcula meu saldo,
+  * **When** realiza a soma das movimentações do período,
+  * **Then** considera o saldo como a diferença entre receitas e despesas.
+* **Prioridade:** Must | **Pontos:** 5 | **DoD:** Cálculos financeiros implementados e valores apresentados corretamente no Dashboard.
+
+---
+
+### US-07 — Categorização de Movimentações
+
+* **Como** usuário autenticado,
+* **Eu quero** organizar minhas receitas e despesas por categorias,
+* **Para que** eu possa identificar com mais facilidade a origem dos meus ganhos e gastos.
+* **Critérios de Aceitação (Given/When/Then):**
+  * **Given** que estou cadastrando ou editando uma movimentação,
+  * **When** seleciono uma categoria disponível,
+  * **Then** o sistema associa a categoria ao lançamento.
+  * **Given** que possuo movimentações categorizadas,
+  * **When** visualizo meus registros,
+  * **Then** o sistema apresenta a categoria correspondente a cada movimentação.
+* **Prioridade:** Should | **Pontos:** 3 | **DoD:** Categorias disponíveis no formulário e associação persistida corretamente.
+
+---
+
+### US-08 — Pesquisa e Filtragem de Movimentações
+
+* **Como** usuário autenticado,
+* **Eu quero** pesquisar e filtrar minhas movimentações financeiras,
+* **Para que** eu possa encontrar registros específicos de maneira rápida.
+* **Critérios de Aceitação (Given/When/Then):**
+  * **Given** que possuo movimentações cadastradas,
+  * **When** utilizo os filtros de período, tipo ou categoria,
+  * **Then** o sistema apresenta somente os registros que correspondem aos critérios selecionados.
+  * **Given** que realizo uma pesquisa sem resultados correspondentes,
+  * **When** o sistema processa os filtros,
+  * **Then** apresenta uma mensagem informando que nenhuma movimentação foi encontrada.
+* **Prioridade:** Should | **Pontos:** 3 | **DoD:** Filtros implementados e resultados de pesquisa validados.
+
+---
+
+### US-09 — Interface Responsiva
+
+* **Como** usuário do sistema,
+* **Eu quero** acessar uma interface adaptável a diferentes tamanhos de tela,
+* **Para que** eu possa utilizar o sistema tanto no computador quanto em dispositivos móveis.
+* **Critérios de Aceitação (Given/When/Then):**
+  * **Given** que acesso o sistema por um computador,
+  * **When** abro as telas do sistema,
+  * **Then** os elementos são apresentados de forma organizada e adequada à resolução.
+  * **Given** que acesso o sistema por um celular ou tablet,
+  * **When** navego pelas funcionalidades,
+  * **Then** a interface se adapta ao tamanho da tela e permite a utilização dos recursos.
+* **Prioridade:** Must | **Pontos:** 3 | **DoD:** Interface testada em diferentes resoluções e componentes responsivos implementados com Bootstrap.
+
+---
+
+### US-10 — Instalação como PWA
+
+* **Como** usuário do sistema,
+* **Eu quero** instalar o CDP como um aplicativo no meu dispositivo,
+* **Para que** eu possa acessar o sistema de maneira prática, sem precisar abrir o navegador e digitar o endereço toda vez.
+* **Critérios de Aceitação (Given/When/Then):**
+  * **Given** que acesso o sistema por um navegador compatível,
+  * **When** a aplicação atende aos requisitos de instalação,
+  * **Then** o navegador disponibiliza a opção de instalar o aplicativo.
+  * **Given** que realizo a instalação do sistema,
+  * **When** abro o aplicativo pelo dispositivo,
+  * **Then** o sistema inicia com sua interface e funcionalidades disponíveis.
+* **Prioridade:** Should | **Pontos:** 5 | **DoD:** `manifest.json` configurado, Service Worker registrado e instalação testada em navegador compatível.
+
+---
+
+### US-11 — Operação Offline
+
+* **Como** usuário do sistema,
+* **Eu quero** registrar e consultar movimentações mesmo sem conexão com a internet,
+* **Para que** eu possa continuar controlando minhas finanças em situações sem acesso à rede.
+* **Critérios de Aceitação (Given/When/Then):**
+  * **Given** que estou sem conexão com a internet,
+  * **When** cadastro uma nova movimentação,
+  * **Then** o sistema armazena o registro localmente no `IndexedDB` com o status "Pendente".
+  * **Given** que existem movimentações armazenadas localmente,
+  * **When** acesso o sistema sem conexão,
+  * **Then** o sistema permite visualizar os dados disponíveis no dispositivo.
+* **Prioridade:** Must | **Pontos:** 8 | **DoD:** Armazenamento local com IndexedDB funcionando e cadastro e consulta offline testados.
+
+---
+
+### US-12 — Sincronização Híbrida
+
+* **Como** usuário do sistema,
+* **Eu quero** que minhas movimentações realizadas offline sejam sincronizadas quando a conexão retornar,
+* **Para que** meus dados permaneçam atualizados entre o armazenamento local e o servidor.
+* **Critérios de Aceitação (Given/When/Then):**
+  * **Given** que possuo movimentações pendentes armazenadas no dispositivo,
+  * **When** a conexão com a internet é restabelecida,
+  * **Then** o sistema envia os registros pendentes para a API e atualiza seus status após a confirmação.
+  * **Given** que ocorre uma falha durante a sincronização,
+  * **When** o sistema identifica que um registro não foi enviado corretamente,
+  * **Then** mantém o registro pendente para uma nova tentativa e evita a criação de duplicatas.
+* **Prioridade:** Must | **Pontos:** 8 | **DoD:** Sincronização entre IndexedDB e API testada, tratamento de falhas implementado e duplicações evitadas.
+
+---
+
+### US-13 — Relatórios Gráficos Financeiros
+
+* **Como** usuário autenticado,
+* **Eu quero** visualizar gráficos sobre minhas receitas e despesas,
+* **Para que** eu possa compreender melhor meus hábitos financeiros e analisar meus gastos.
+* **Critérios de Aceitação (Given/When/Then):**
+  * **Given** que possuo movimentações financeiras cadastradas,
+  * **When** acesso a área de relatórios,
+  * **Then** o sistema apresenta gráficos com informações sobre minhas receitas e despesas.
+  * **Given** que seleciono um período para análise,
+  * **When** aplico o filtro,
+  * **Then** os gráficos são atualizados de acordo com as movimentações do período selecionado.
+* **Prioridade:** Could | **Pontos:** 5 | **DoD:** Gráficos implementados, dados apresentados corretamente e filtros por período testados.
 
 ---
 
