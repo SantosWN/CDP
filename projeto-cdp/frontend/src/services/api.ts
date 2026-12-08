@@ -1,9 +1,11 @@
-const LOCAL_API_URL = 'http://localhost:5000/api'
+const LOCAL_API_URL = (
+  import.meta.env?.VITE_LOCAL_API_URL || 'http://localhost:5000/api'
+).replace(/\/+$/, '')
+
 const ONLINE_API_URL = (
   import.meta.env?.VITE_API_URL || 'https://cdp-v47j.onrender.com/api'
 ).replace(/\/+$/, '')
 
-// Garante que a URL online termine com /api caso no .env esteja apenas https://cdp-v47j.onrender.com
 const NORMALIZED_ONLINE_URL = ONLINE_API_URL.endsWith('/api')
   ? ONLINE_API_URL
   : `${ONLINE_API_URL}/api`
@@ -13,34 +15,35 @@ let resolvedBaseUrl: string | null = null
 async function getApiBaseUrl(): Promise<string> {
   if (resolvedBaseUrl) return resolvedBaseUrl
 
-  // Se estiver rodando fora do localhost (ex: app já publicado), usa direto a API online
   const isLocalHost =
     window.location.hostname === 'localhost' ||
     window.location.hostname === '127.0.0.1'
 
   if (!isLocalHost) {
     resolvedBaseUrl = NORMALIZED_ONLINE_URL
-    return resolvedBaseUrl
+    return NORMALIZED_ONLINE_URL
   }
 
-  // No ambiente local, testa rapidamente se o backend local (porta 5000) está ativo
   try {
     const controller = new AbortController()
     const timeoutId = setTimeout(() => controller.abort(), 1200)
 
-    await fetch(`${LOCAL_API_URL}/health`, {
+    const res = await fetch(`${LOCAL_API_URL}/health`, {
       method: 'GET',
       signal: controller.signal,
     })
 
     clearTimeout(timeoutId)
-    resolvedBaseUrl = LOCAL_API_URL
+    if (res.ok) {
+      resolvedBaseUrl = LOCAL_API_URL
+      return LOCAL_API_URL
+    }
   } catch {
-    // Se o servidor local não responder em 1.2s, usa o servidor online do Render
-    resolvedBaseUrl = NORMALIZED_ONLINE_URL
+    // Cai para o servidor online caso o local não esteja no ar
   }
 
-  return resolvedBaseUrl ?? NORMALIZED_ONLINE_URL
+  resolvedBaseUrl = NORMALIZED_ONLINE_URL
+  return NORMALIZED_ONLINE_URL
 }
 
 export const TOKEN_KEY = 'cdp_token'
@@ -70,21 +73,22 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
     headers['Authorization'] = `Bearer ${token}`
   }
 
-  const config: RequestInit = {
-    ...options,
-    headers,
-  }
-
   const normalizedEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`
   const url = `${baseUrl}${normalizedEndpoint}`
 
   try {
-    const response = await fetch(url, config)
+    const response = await fetch(url, { ...options, headers })
 
     if (response.status === 401) {
-      removeStoredToken()
-      window.dispatchEvent(new CustomEvent('cdp:unauthorized'))
-      throw new Error('Sessão expirada. Faça login novamente.')
+      const isAuthEndpoint =
+        normalizedEndpoint.startsWith('/auth/login') ||
+        normalizedEndpoint.startsWith('/auth/register')
+
+      if (!isAuthEndpoint) {
+        removeStoredToken()
+        window.dispatchEvent(new CustomEvent('cdp:unauthorized'))
+        throw new Error('Sessão expirada. Faça login novamente.')
+      }
     }
 
     const data = await response.json()
@@ -95,8 +99,7 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
 
     return data as T
   } catch (error: any) {
-    // Se for erro de rede (offline / backend fora), relança com flag identificadora
-    if (error.name === 'TypeError' && error.message.includes('fetch')) {
+    if (error?.name === 'TypeError' && String(error?.message).includes('fetch')) {
       const offlineError = new Error('NETWORK_OFFLINE')
       offlineError.name = 'NetworkError'
       throw offlineError
@@ -104,3 +107,6 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
     throw error
   }
 }
+
+export const apiRequest = apiFetch
+export default apiFetch
