@@ -34,7 +34,7 @@ function Login({ initialMessage = '', onAuthenticated }: LoginProps) {
           <div className="login-brand">
             <img
               className="login-brand-icon"
-              src="/favicon%2064x64.ico"
+              src="./public/favicon64x64.ico"
               alt=""
               aria-hidden="true"
               width={64}
