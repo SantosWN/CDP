@@ -3,7 +3,7 @@ const LOCAL_API_URL = (
 ).replace(/\/+$/, '')
 
 const ONLINE_API_URL = (
-  import.meta.env?.VITE_API_URL || 'https://cdp-v47j.onrender.com/api'
+  import.meta.env?.VITE_API_URL || 'https://cdp-j8ke.onrender.com/api'
 ).replace(/\/+$/, '')
 
 const NORMALIZED_ONLINE_URL = ONLINE_API_URL.endsWith('/api')
