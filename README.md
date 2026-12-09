@@ -63,25 +63,30 @@ Documento central de planejamento, desenvolvimento, acompanhamento e documentaç
 
 ## Execução Web & Mobile Web (PWA)
 
-1. Clone o repositório e acesse a pasta do projeto:
+1. Clone o repositório e acesse a pasta criada pelo clone:
 
-git clone [link-do-repositorio] && cd projeto-cdp
+```bash
+git clone [link-do-repositorio]
+cd CDP
+```
 
-2. Instale as dependências e configure as variáveis de ambiente:
+2. Na raiz do repositório, instale as dependências do frontend:
 
+```bash
 npm install
+```
 
-Windows (PowerShell): Copy-Item .env.example .env | Linux/macOS: cp .env.example .env
+3. Inicie o frontend:
 
-3. Inicie o ambiente de desenvolvimento:
-
+```bash
 npm run dev
+```
 
-• Frontend React: ambiente local de desenvolvimento na porta 5173
+• Frontend React: ambiente local de desenvolvimento na porta 5173.
 
-• API REST (Express): rota de verificação de saúde da API
+• Para executar a API localmente, siga o guia em `projeto-cdp/backend/Guia-do-Backend-e-Deploy-Render.md`.
 
-• Build de produção Web/PWA: npm run build:web
+• Build de produção Web/PWA: `npm run build` (ou `npm run build:web`).
 
 # 1. Apresentação do Projeto
 
@@ -1014,11 +1019,11 @@ As rotas `/api/movimentacoes`, `/api/categorias` e `/api/sync` são protegidas p
 
 | Comando | Finalidade |
 | :--- | :--- |
-| `npm install` | Instala as dependências na pasta onde o comando é executado. |
-| `npm run dev` | Na raiz de `projeto-cdp`, inicia o frontend definido no script raiz. Dentro de `frontend`, inicia o servidor Vite. |
-| `npm run build` | Na raiz, delega o build ao frontend. Dentro de `frontend`, executa verificação TypeScript e gera o bundle. |
-| `npm run lint` | Executa o ESLint do frontend. |
-| `npm run preview` | Serve localmente o build do frontend produzido pelo Vite. |
+| `npm install` | Na raiz do repositório, instala as dependências do workspace frontend. |
+| `npm run dev` | Na raiz do repositório, inicia o servidor Vite do frontend. |
+| `npm run build` ou `npm run build:web` | Na raiz do repositório, verifica os projetos TypeScript e gera o bundle do frontend. |
+| `npm run lint` | Na raiz do repositório, executa o ESLint do frontend. |
+| `npm run preview` | Na raiz do repositório, serve localmente o build do frontend produzido pelo Vite. |
 | `npm run dev` em `backend` | Inicia a API com Nodemon e reinicializa após alterações. |
 | `npm start` em `backend` | Inicia a API diretamente com Node.js. |
 | `npm run init-db` em `backend` | Executa `scripts/initDb.js` para criar tabelas e categorias padrão. |

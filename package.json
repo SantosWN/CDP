@@ -1,0 +1,14 @@
+{
+  "name": "cdp",
+  "private": true,
+  "workspaces": [
+    "projeto-cdp/frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=projeto-cdp/frontend",
+    "build": "npm run build:web",
+    "build:web": "npm run build --workspace=projeto-cdp/frontend",
+    "lint": "npm run lint --workspace=projeto-cdp/frontend",
+    "preview": "npm run preview --workspace=projeto-cdp/frontend"
+  }
+}
