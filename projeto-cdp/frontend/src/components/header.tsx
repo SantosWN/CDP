@@ -10,7 +10,7 @@ function Header({ month, onMonthChange, onSignOut }: HeaderProps) {
       <a className="brand" href="/" aria-label="Finanças One, início">
         <img
           className="brand-mark"
-          src="./public/favicon64x64.ico"
+          src="./public/favicon64x64.ico "
           alt=""
           aria-hidden="true"
           width={36}

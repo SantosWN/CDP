@@ -1,3 +1,4 @@
+npm run dev
 # CDP
 
 Sistema híbrido de controle de despesas pessoais, desenvolvido pela equipe do projeto para uso em navegadores web e dispositivos móveis por meio de uma Progressive Web App (PWA).
