@@ -1,4 +1,3 @@
-npm run dev
 # CDP
 
 Sistema híbrido de controle de despesas pessoais, desenvolvido pela equipe do projeto para uso em navegadores web e dispositivos móveis por meio de uma Progressive Web App (PWA).
@@ -44,19 +43,19 @@ Documento central de planejamento, desenvolvimento, acompanhamento e documentaç
 | Informação | Descrição |
 | --- | --- |
 | Título do Projeto | CDP (Controle De Despesas) — Sistema Híbrido de Controle Financeiro |
-| Integrantes | GAbriel Soares, Roberte Douglas e Washington Santos |
+| Integrantes | Gabriel Soares, Roberte Douglas e Washington Santos |
 | Orientador | Robson B. Souza |
 | Curso | Técnico de Ensino Médio de Desenvolvimento Web e Mobile |
 | Instituição | Escola do Futuro de Goiás Paulo Renato de Souza |
 | Ano | 2026 |
-| Status | Em desenvolvimento — testes, sincronização e publicação a validar |
-| Versão Documental | 3.0 (Arquitetura Híbrida Web/PWA, MySQL + SQLite, sem Docker/Android Studio) |
+| Status | Em desenvolvimento — frontend, API e persistência híbrida implementados; testes e publicação em validação |
+| Versão Documental | 3.1 (Arquitetura Híbrida Web/PWA, MySQL + SQLite, sem Docker/Android Studio) |
 
 # Como Executar o Projeto
 
 ## Requisitos do Ambiente
 
-• Node.js 24 LTS e gerenciador de pacotes npm;
+• Node.js 20 ou superior e gerenciador de pacotes npm;
 
 • Git para versionamento de código;
 
@@ -67,11 +66,11 @@ Documento central de planejamento, desenvolvimento, acompanhamento e documentaç
 1. Clone o repositório e acesse a pasta criada pelo clone:
 
 ```bash
-git clone [link-do-repositorio]
+git clone https://github.com/SantosWN/CDP.git
 cd CDP
 ```
 
-2. Na raiz do repositório, instale as dependências do frontend:
+2. Na raiz do repositório, instale as dependências do workspace frontend:
 
 ```bash
 npm install
@@ -83,11 +82,35 @@ npm install
 npm run dev
 ```
 
-• Frontend React: ambiente local de desenvolvimento na porta 5173.
+O frontend será iniciado pelo Vite, normalmente em `http://localhost:5173`.
 
-• Para executar a API localmente, siga o guia em `projeto-cdp/backend/Guia-do-Backend-e-Deploy-Render.md`.
+4. Em outro terminal, configure e execute a API:
 
-• Build de produção Web/PWA: `npm run build` (ou `npm run build:web`).
+```bash
+cd projeto-cdp/backend
+npm install
+copy .env.example .env
+npm run init-db
+npm run dev
+```
+
+A API local será iniciada em `http://localhost:5000` por padrão.
+
+O frontend detecta o ambiente local e usa `http://localhost:5000/api` quando a API está disponível. Caso contrário, pode usar o serviço online configurado no código.
+
+Para configurar URLs diferentes, crie um arquivo `.env.local` dentro de `projeto-cdp/frontend`:
+
+```dotenv
+VITE_LOCAL_API_URL=http://localhost:5000/api
+VITE_API_URL=https://seu-servico.onrender.com/api
+```
+
+Build de produção Web/PWA:
+
+```bash
+npm run build
+npm run preview
+```
 
 # 1. Apresentação do Projeto
 
@@ -189,7 +212,7 @@ A arquitetura cliente-servidor estabelece uma divisão clara de responsabilidade
   - PWA (Progressive Web App): Recursos de Service Worker e Web App Manifest para instalação e cache;
   - IndexedDB: Banco de dados NoSQL embarcado no navegador para armazenamento local durante a operação offline.
 
-• Backend e API REST:   - Node.js 24 LTS: Ambiente de execução JavaScript no lado do servidor de alta eficiência;
+• Backend e API REST:   - Node.js 20+: Ambiente de execução JavaScript no lado do servidor;
   - Express: Framework minimalista para roteamento de endpoints HTTP e middleware;
   - Proteção e Controle: Middleware para controle de acesso HTTP e segurança entre origens;
   - Segurança de Acesso: Algoritmo seguro para proteção de armazenamento de dados sensíveis e autenticação por token de sessão.
@@ -404,7 +427,7 @@ v                                                 v
 
 |  API REST HTTPS (Nuvem no Render)  |               | Armazenamento Offline Local       |
 | --- | --- | --- |
-|  - Node.js 24 LTS + Express        |               | - IndexedDB (Navegador)           |
+|  - Node.js 20+ + Express           |               | - IndexedDB (Navegador)           |
 |  - Middleware Proteção & Sessão    |               | - Fila de Sincronização Pendente  |
 
 +------------------------------------+               +-----------------------------------+
@@ -747,6 +770,7 @@ Q2: Como o sistema previne a duplicidade de lançamentos salvos offline? Respost
 | 1.1 | 03/12/2026 | Equipe | Organização da primeira versão do projeto FinançasOne. |
 | 2.0 | 03/12/2026 | Equipe | Inclusão de cenários com Capacitor e PostgreSQL. |
 | 3.0 | 04/12/2026 | Equipe | Revisão geral: alteração para CDP (Controle De Despesas), remoção de Android/Capacitor/Docker/PostgreSQL, atualização para arquitetura híbrida (MySQL + SQLite) e alinhamento com anexo1.png. |
+| 3.1 | 11/12/2026 | Equipe | Atualização da documentação do repositório com requisitos, comandos reais de execução e variáveis de ambiente atuais. |
 
 # 15. Observações do Orientador
 
@@ -809,7 +833,8 @@ Esta seção explica os termos, componentes, conceitos e convenções usados em 
 | **npm** | Gerenciador de pacotes e scripts utilizado para instalar dependências e executar projetos Node.js. |
 | **package.json** | Manifesto de dependências e scripts de cada pacote Node.js ou frontend. |
 | **package-lock.json** | Registro de versões exatas das dependências instaladas, garantindo maior reprodutibilidade. |
-| **VITE_API_BASE_URL** | Variável usada pelo frontend para informar o endereço base da API. O exemplo aponta para `http://localhost:5000/api`. |
+| **VITE_LOCAL_API_URL** | Variável usada pelo frontend para informar o endereço da API local. O padrão é `http://localhost:5000/api`. |
+| **VITE_API_URL** | Variável usada pelo frontend para informar o endereço da API online. |
 
 ### Autenticação e segurança
 
@@ -1043,7 +1068,8 @@ Variáveis relevantes:
 | `DB_USER` | Usuário da conexão MySQL. |
 | `DB_PASSWORD` | Senha da conexão MySQL. |
 | `DB_NAME` | Nome da base MySQL; padrão `cdp_db`. |
-| `VITE_API_BASE_URL` | URL base usada pelo frontend para chamar a API. |
+| `VITE_LOCAL_API_URL` | URL da API local usada pelo frontend no ambiente de desenvolvimento. |
+| `VITE_API_URL` | URL da API online usada pelo frontend fora do localhost. |
 
 ### Estados, respostas e qualidade
 
