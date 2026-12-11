@@ -49,7 +49,7 @@ Documento central de planejamento, desenvolvimento, acompanhamento e documentaç
 | Instituição | Escola do Futuro de Goiás Paulo Renato de Souza |
 | Ano | 2026 |
 | Status | Em desenvolvimento — frontend, API e persistência híbrida implementados; testes e publicação em validação |
-| Versão Documental | 3.1 (Arquitetura Híbrida Web/PWA, MySQL + SQLite, sem Docker/Android Studio) |
+| Versão Documental | 3.3 (Arquitetura Híbrida Web/PWA, MySQL + SQLite, estrutura de pastas atualizada) |
 
 # Como Executar o Projeto
 
@@ -488,67 +488,92 @@ O modelo relacional é mantido pelo script de migração SQL (database/migration
 
 • Compatibilidade Relacional: As tabelas são modeladas de forma compatível com MySQL (nuvem no Render) e SQLite (desenvolvimento local).
 
-## 5.6 Estrutura Atualizada do Projeto (Conforme anexo1.png)
+## 5.6 Estrutura Atualizada do Projeto
 
-A estrutura do repositório reflete a organização real do projeto em desenvolvimento:
+A estrutura atual do repositório organiza os pacotes do frontend, da API, do banco de dados e da documentação:
 
+```text
 CDP/
-
-└── projeto-cdp/
-
-├── docs/
-
-│   └── RNF/
-
-│       ├── Readme.md
-
-│       ├── RNF - 01. Segurança & Autenticação.md
-
-│       ├── RNF - 02. Usabilidade & Interface.md
-
-│       ├── RNF - 03. Responsividade.md
-
-│       ├── RNF - 04. Desempenho & Otimização.md
-
-│       ├── RNF - 05. Operação Híbrida (Online-Offline).md
-
-│       ├── RNF - 06. Manutenibilidade & Arquitetura.md
-
-│       ├── RNF - 07. Integridade de Dados.md
-
-│       └── RNF - 08. Portabilidade & PWA
-
-├── src/
-
-│   ├── App.css
-
-│   ├── App.tsx
-
-│   ├── index.css
-
-│   └── main.tsx
-
+├── .git/
+├── .vscode/
+├── node_modules/
+├── projeto-cdp/
+│   ├── backend/
+│   │   ├── config/
+│   │   │   └── database.js
+│   │   ├── controllers/
+│   │   │   ├── authController.js
+│   │   │   ├── categoriaController.js
+│   │   │   ├── movimentacaoController.js
+│   │   │   └── syncController.js
+│   │   ├── middlewares/
+│   │   │   └── authMiddleware.js
+│   │   ├── routes/
+│   │   │   ├── authRoutes.js
+│   │   │   ├── categoriaRoutes.js
+│   │   │   ├── movimentacaoRoutes.js
+│   │   │   └── syncRoutes.js
+│   │   ├── scripts/
+│   │   │   ├── initDb.js
+│   │   │   └── seed.js
+│   │   ├── utils/
+│   │   │   └── jwt.js
+│   │   ├── .env.example
+│   │   ├── package.json
+│   │   ├── package-lock.json
+│   │   ├── server.js
+│   │   └── Guia-do-Backend-e-Deploy-Render.md
+│   ├── database/
+│   │   ├── cdp_local.db
+│   │   ├── CDP.session.sql
+│   │   ├── init_db.py
+│   │   ├── package.json
+│   │   ├── package-lock.json
+│   │   ├── schema-cdp.sql
+│   │   └── Mapa-do-Banco-de-Dados-CDP.md
+│   ├── docs/
+│   │   ├── Arquitetura/
+│   │   │   ├── ADR/
+│   │   │   ├── Arquitetura.md
+│   │   │   ├── Mapa-do-Banco-de-Dados-CDP.md
+│   │   │   └── arquitetura.png
+│   │   ├── Banco de Dados/
+│   │   │   └── schema-cdp.sql
+│   │   ├── CT/
+│   │   │   └── readme.md
+│   │   ├── Documento de Requisito/
+│   │   ├── RF/
+│   │   ├── RN/
+│   │   ├── RNF/
+│   │   ├── Resultados/
+│   │   └── US/
+│   └── frontend/
+│       ├── public/
+│       │   ├── favicon64x64.ico
+│       │   └── favicon_what64x64.ico
+│       ├── src/
+│       │   ├── components/
+│       │   ├── dados/
+│       │   │   └── categorias.json
+│       │   ├── logica/
+│       │   ├── services/
+│       │   ├── App.css
+│       │   ├── App.tsx
+│       │   ├── index.css
+│       │   └── main.tsx
+│       ├── index.html
+│       ├── package.json
+│       ├── package-lock.json
+│       ├── tsconfig.app.json
+│       ├── tsconfig.json
+│       ├── tsconfig.node.json
+│       └── vite.config.ts
 ├── .gitignore
-
-├── eslint.config.js
-
-├── index.html
-
-├── package-lock.json
-
+├── LICENSE
 ├── package.json
-
-├── README.md
-
-├── tsconfig.app.json
-
-├── tsconfig.json
-
-├── tsconfig.node.json
-
-├── vite.config.ts
-
-└── LICENSE
+├── package-lock.json
+└── README.md
+```
 
 # 6. Desenvolvimento da Aplicação
 
@@ -637,15 +662,21 @@ A validação da qualidade do sistema abrange testes unitários nos utilitários
 
 ## 8.2 Casos de Teste Mapeados
 
-| ID | Cenário de Teste | Resultado Esperado | Status |
-| --- | --- | --- | --- |
-| CT01 | Login com credenciais válidas | Autenticação realizada com sucesso e token de sessão armazenado. | Pendente |
-| CT02 | Login com senha incorreta | Acesso negado exibindo mensagem de erro amigável. | Pendente |
-| CT03 | Cadastro de movimentação online | Lançamento salvo diretamente no MySQL no Render. | Pendente |
-| CT04 | Cadastro de movimentação offline | Lançamento salvo no IndexedDB local com aviso de pendência. | Pendente |
-| CT05 | Reconexão após uso offline | Fila local é enviada à API no Render sem duplicações. | Pendente |
-| CT06 | Navegação em celular (Mobile Web) | Interface ajusta layout sem rolagens quebradas. | Pendente |
-| CT07 | Instalação PWA | Navegador permite adicionar atalho à tela inicial. | Pendente |
+A documentação detalhada contém 27 casos de teste organizados pelos requisitos funcionais:
+
+| Requisitos | Casos | Principais verificações |
+| --- | --- | --- |
+| RF-01 — Usuários | CT-01 a CT-05 | Cadastro, validação de e-mail, login, JWT e criptografia bcrypt |
+| RF-02 — Lançamentos | CT-06 a CT-10 | Registro de receitas/despesas e validações do formulário |
+| RF-03 — Consulta | CT-11 a CT-13 | Isolamento por usuário e bloqueio sem autenticação |
+| RF-04 — Edição | CT-14 a CT-16 | Atualização de registros e recálculo do saldo |
+| RF-05 — Exclusão | CT-17 e CT-18 | Remoção de registros e atualização dos totais |
+| RF-06 — Resumo | CT-19 a CT-21 | Cálculo mensal e filtro por período |
+| RF-07 — Categorias | CT-22 e CT-23 | Categorias padrão e personalizadas |
+| RF-08 — Filtros | CT-24 e CT-25 | Pesquisa por texto e intervalo de datas |
+| RF-09 — Responsividade | CT-26 e CT-27 | Layout em desktop e dispositivo mobile |
+
+Consulte os passos, pré-condições, resultados esperados e evidências em [Documentação de Casos de Teste (QA)](./projeto-cdp/docs/CT/readme.md).
 
 ## 8.3 Evidências e Resultados da Validação
 
@@ -696,7 +727,7 @@ Operações de relatórios complexos e redefinição de conta dependem da conect
 
 • VITE BUILD TOOL. Next Generation Frontend Tooling. Documentação Oficial Vite. Acesso em: 2026.
 
-• NODE.JS DOCUMENTATION. Node.js v24 LTS Runtime Environment. Documentação Oficial Node.js. Acesso em: 2026.
+• NODE.JS DOCUMENTATION. Node.js v20+ Runtime Environment. Documentação Oficial Node.js. Acesso em: 2026.
 
 • EXPRESS JS. Fast, unopinionated, minimalist web framework for Node.js. Documentação Oficial Express. Acesso em: 2026.
 
@@ -706,63 +737,7 @@ Operações de relatórios complexos e redefinição de conta dependem da conect
 
 • MDN WEB DOCS. Progressive Web Apps (PWAs) & IndexedDB API. Documentação MDN. Acesso em: 2026.
 
-# 12. Apresentação para a Banca
-
-## 12.1 Estrutura Sugerida de Slides
-
-| Slide | Conteúdo Abordado | Tempo Estimado |
-| --- | --- | --- |
-| 01 | Capa e identificação do projeto CDP | 30 seg |
-| 02 | Contextualização e Problema financeiro | 1 min |
-| 03 | Justificativa e Proposta de valor | 1 min |
-| 04 | Objetivos do Projeto | 1 min |
-| 05 | Fundamentação Teórica (React, Node, PWA) | 1 min 30 seg |
-| 06 | Metodologia de Desenvolvimento | 1 min |
-| 07 | Levantamento de Requisitos (RF e RNF) | 1 min |
-| 08 | Arquitetura Híbrida (Online/Offline) & Banco MySQL/SQLite | 1 min 30 seg |
-| 09 | Estrutura do Repositório e Padrão de Código | 1 min |
-| 10 | Demonstração da Aplicação Web e Mobile Web | 2 min |
-| 11 | Demonstração do Funcionamento Offline e Sincronização | 1 min 30 seg |
-| 12 | Estratégia de Testes e Validação | 1 min |
-| 13 | Resultados Alcançados e Comparativo | 1 min |
-| 14 | Considerações Finais e Trabalhos Futuros | 1 min |
-| 15 | Agradecimentos e Abertura para Perguntas | 30 seg |
-
-## 12.2 Roteiro da Demonstração Prática
-
-1. Apresentar o login e cadastro de usuário com validação;
-
-2. Demonstrar a navegação no Dashboard (saldo, receitas e despesas);
-
-3. Realizar um novo lançamento financeiro e observar a atualização do saldo;
-
-4. Filtrar o histórico por período e realizar busca por palavra-chave;
-
-5. Simular a perda de conexão (Modo Offline), cadastrar um lançamento no IndexedDB e demonstrar a sincronização automática ao reconectar.
-
-## 12.3 Perguntas Prováveis da Banca e Respostas
-
-Q1: Por que escolher a arquitetura híbrida com Render, MySQL e SQLite local? Resposta: Essa abordagem oferece o melhor dos dois mundos: garante um banco de dados de produção robusto em nuvem (MySQL no Render) e permite o desenvolvimento local rápido (SQLite), mantendo a capacidade do usuário continuar operando offline através do IndexedDB no navegador.
-
-Q2: Como o sistema previne a duplicidade de lançamentos salvos offline? Resposta: Cada lançamento gerado offline recebe um identificador único temporário (UUID) no IndexedDB. Durante a sincronização com a API, o backend verifica se aquele UUID já foi processado antes de realizar a inserção no MySQL.
-
-# 13. Checklist Geral do TCC
-
-☑ Tema, problema, justificativa e objetivos definidos;
-
-☑ Escopo do projeto ajustado para Web e Mobile Web (PWA);
-
-☑ Requisitos Funcionais e Não Funcionais totalmente especificados;
-
-☑ Arquitetura Híbrida e modelagem relacional (MySQL/SQLite) concluídas;
-
-☑ Estrutura do repositório alinhada com o projeto real (anexo1.png);
-
-☐ Testes de software e evidências de sincronização anexadas;
-
-☐ Deploy final no Render e entrega da documentação concluída.
-
-# 14. Histórico de Atualizações
+# 12. Histórico de Atualizações
 
 | Versão | Data | Responsável | Descrição das Alterações |
 | --- | --- | --- | --- |
@@ -771,8 +746,10 @@ Q2: Como o sistema previne a duplicidade de lançamentos salvos offline? Respost
 | 2.0 | 03/12/2026 | Equipe | Inclusão de cenários com Capacitor e PostgreSQL. |
 | 3.0 | 04/12/2026 | Equipe | Revisão geral: alteração para CDP (Controle De Despesas), remoção de Android/Capacitor/Docker/PostgreSQL, atualização para arquitetura híbrida (MySQL + SQLite) e alinhamento com anexo1.png. |
 | 3.1 | 11/12/2026 | Equipe | Atualização da documentação do repositório com requisitos, comandos reais de execução e variáveis de ambiente atuais. |
+| 3.2 | 11/12/2026 | Equipe | Atualização da seção de testes com os 27 casos de QA e link para a documentação de evidências. |
+| 3.3 | 11/12/2026 | Equipe | Atualização da estrutura de pastas para refletir os diretórios e arquivos existentes no repositório. |
 
-# 15. Observações do Orientador
+# 13. Observações do Orientador
 
 | Data | Orientação Técnica | Providência Adotada | Status |
 | --- | --- | --- | --- |
@@ -1029,17 +1006,23 @@ As rotas `/api/movimentacoes`, `/api/categorias` e `/api/sync` são protegidas p
 | `projeto-cdp/frontend/src/components/` | Componentes visuais de dashboard, login, lançamentos e histórico. |
 | `projeto-cdp/frontend/src/logica/` | Hooks e cálculos puros usados pela interface. |
 | `projeto-cdp/frontend/src/services/` | Comunicação HTTP, autenticação, moeda, movimentações e IndexedDB. |
+| `projeto-cdp/frontend/src/dados/` | Dados locais utilizados pelo frontend, como categorias padrão. |
+| `projeto-cdp/frontend/public/` | Ícones e recursos estáticos públicos usados pela aplicação. |
 | `projeto-cdp/backend/` | API Node.js/Express. |
 | `projeto-cdp/backend/routes/` | Definição dos caminhos HTTP. |
 | `projeto-cdp/backend/controllers/` | Implementação das operações de cada recurso. |
 | `projeto-cdp/backend/middlewares/` | Intermediários aplicados às requisições. |
 | `projeto-cdp/backend/config/` | Configuração de banco de dados e ambiente. |
 | `projeto-cdp/backend/scripts/` | Scripts auxiliares de inicialização e manutenção. |
-| `projeto-cdp/database/` | Banco SQLite, schema SQL e documentação do modelo de dados. |
+| `projeto-cdp/backend/utils/` | Utilitários da API, incluindo a geração e validação de tokens JWT. |
+| `projeto-cdp/database/` | Banco SQLite, scripts de inicialização, schema SQL e documentação do modelo de dados. |
 | `projeto-cdp/docs/` | Arquitetura, requisitos, RNF, regras de negócio e resultados. |
 | `projeto-cdp/docs/Arquitetura/ADR/` | Decisões arquiteturais numeradas do projeto. |
-| `projeto-cdp/dist/` | Artefato de build gerado pelo frontend na raiz do projeto. |
-| `projeto-cdp/frontend/dist/` | Artefato de build gerado pelo frontend em seu próprio diretório. |
+| `projeto-cdp/docs/CT/` | Documentação dos casos de teste e evidências previstas de qualidade. |
+| `projeto-cdp/docs/RF/` | Especificação dos requisitos funcionais. |
+| `projeto-cdp/docs/RNF/` | Especificação dos requisitos não funcionais. |
+| `projeto-cdp/docs/RN/` | Especificação das regras de negócio. |
+| `projeto-cdp/docs/US/` | Histórias de usuário do sistema. |
 
 ### Ambiente e execução
 
