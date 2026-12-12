@@ -71,22 +71,46 @@ O frontend tenta primeiro a API local e, em localhost, utiliza a API configurada
 ## Estrutura do projeto
 
 ```text
-CDP/
-├── projeto-cdp/
-│   ├── frontend/
-│   │   └── src/
-│   │       ├── components/
-│   │       ├── logica/
-│   │       └── services/
-│   ├── backend/
+projeto-cdp/
+├── backend/
+│   ├── src/
 │   │   ├── config/
+│   │   │   └── database.js          # Conexão MySQL/SQLite
 │   │   ├── controllers/
+│   │   │   ├── authController.js    # Lógica de Login e Registro
+│   │   │   ├── categoryController.js# Lógica de Categorias
+│   │   │   ├── movimentacaoController.js # #Lógica das Movimentações
+│   │   │   └── syncController.js # Sincroniza a fila de requisições Online / Offline.
+│   │   │   
 │   │   ├── middlewares/
+│   │   │   └── authMiddleware.js    # Proteção de rotas com JWT
 │   │   ├── routes/
-│   │   └── scripts/
-│   ├── database/
-│   └── docs/
+│   │   │   ├── authRoutes.js
+│   │   │   ├── categoryRoutes.js
+│   │   │   ├── syncRoutes.js
+│   │   │   └── movimentacaoRoutes.js
+│   │   └── app.js                   # Setup do Express e Middlewares
+│   ├── package.json
+│   └── server.js                    # Ponto de entrada do servidor backend
+├── frontend/
+│   ├── public/
+│   │   ├── favicon_what64x64.ico
+│   │   ├── favicon64x64.ico
+│   │   ├── icon-192.png             # Ícone PWA 192x192
+│   │   ├── icon-512.png             # Ícone PWA 512x512
+│   │   └── manifest.json            # Manifesto PWA
+│   ├── src/
+│   │   ├── components/              # Componentes reutilizáveis (Navbar, Cards, Modais)
+│   │   ├── dados/ categorias.json # Lista de categorias
+│   │   ├── logica / distribuicao-despesas.ts, saldo.ts, transacoes.ts, useAuthSessions.ts, useLogin.ts e useTransactions.ts # Logica das operações financeiras do projeto.      
+│   │   ├── services/                # Configuração do Axios e OfflineStorage (IndexedDB)
+│   │   ├── serviceWorkerRegistration.js # Registro do SW para PWA
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
 └── README.md
+
 ```
 
 ## Pré-requisitos
