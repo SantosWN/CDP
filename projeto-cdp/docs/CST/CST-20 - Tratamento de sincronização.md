@@ -34,9 +34,14 @@ O sistema deve enviar os registros pendentes para a API, evitar duplicações po
 
 ## Evidência
 
-![Login de usuario](./Imagens/)
-![Login de usuario](./Imagens/)
+![Login de usuario](./Imagens/WhatsApp%20Image%202026-12-11%20at%2023.36.54.jpeg)
+![Login de usuario](./Imagens/WhatsApp%20Image%202026-12-11%20at%2023.36.54%20(1).jpeg)
+![Login de usuario](./Imagens/WhatsApp%20Image%202026-12-11%20at%2023.36.54%20(3).jpeg)
+![Login de usuario](./Imagens/WhatsApp%20Image%202026-12-11%20at%2023.36.54%20(4).jpeg)
+![Login de usuario](./Imagens/WhatsApp%20Image%202026-12-11%20at%2023.36.54%20(5).jpeg)
+![Login de usuario](./Imagens/WhatsApp%20Image%202026-12-12%20at%2000.02.48.jpeg)
+
 
 ## Resultado obtido
 
-( ) Aprovado  ( ) Reprovado
+(X) Aprovado  ( ) Reprovado
