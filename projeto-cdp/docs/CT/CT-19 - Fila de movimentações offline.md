@@ -39,4 +39,4 @@ A movimentação deve ser armazenada no IndexedDB com um identificador único te
 
 ## Resultado obtido
 
-( ) Aprovado  ( ) Reprovado
+(x) Aprovado  ( ) Reprovado

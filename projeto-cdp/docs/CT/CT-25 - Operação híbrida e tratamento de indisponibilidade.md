@@ -39,4 +39,4 @@ O sistema deve priorizar a API online e, quando houver indisponibilidade, armaze
 
 ## Resultado obtido
 
-( ) Aprovado  ( ) Reprovado
+( ) Aprovado  ( ) Reprovado (x) Pendente

@@ -39,4 +39,4 @@ O sistema deve armazenar somente o hash da senha utilizando bcrypt, sem retornar
 
 ## Resultado obtido
 
-( ) Aprovado  ( ) Reprovado
+(x) Aprovado  ( ) Reprovado
