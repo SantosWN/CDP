@@ -10,14 +10,35 @@ O projeto combina um frontend em React com uma API REST em Node.js/Express e sup
 - Registro de receitas e despesas em centavos
 - Categorias padrão e categorias disponíveis ao usuário
 - Consulta e exclusão de movimentações
-- Resumo mensal de receitas, despesas e saldo
-- Filtro por mês no painel
+- Resumo financeiro mensal por período selecionado
+- Filtro por mês no painel no formato `AAAA-MM`
 - Distribuição das despesas por categoria
 - Histórico de lançamentos
 - Interface responsiva para computador e celular
 - Salvamento local no IndexedDB quando a API está indisponível
 - Sincronização da fila offline pelo identificador `uuid_local`
 - Uso de SQLite no desenvolvimento local e MySQL em produção
+
+### Resumo financeiro mensal (RF-06)
+
+O painel permite selecionar o mês desejado e apresenta somente os lançamentos
+desse período. O usuário autenticado pode acompanhar:
+
+- Total de receitas do período
+- Total de despesas do período
+- Saldo líquido
+- Distribuição das despesas por categoria
+
+O saldo líquido é calculado em centavos pela diferença entre os totais:
+
+```text
+Saldo Líquido = Total de Receitas - Total de Despesas
+```
+
+Na API, o período pode ser informado em `GET /api/movimentacoes/resumo?mes=AAAA-MM`.
+Quando o parâmetro não é enviado, o backend considera o mês atual. A resposta inclui
+`receita_centavos`, `despesa_centavos`, `saldo_centavos` e a distribuição das
+despesas por categoria.
 
 ## Arquitetura
 
@@ -213,8 +234,9 @@ No navegador, o frontend utiliza IndexedDB para manter categorias em cache e uma
 - [Registros de decisões arquiteturais](projeto-cdp/docs/Arquitetura/ADR/ADR%20-%2000.%20Documento-de-ADRs.md)
 - [Guia de backend e deploy](projeto-cdp/backend/Guia-do-Backend-e-Deploy-Render.md)
 - [Requisitos funcionais](projeto-cdp/docs/RF/Requisitos%20Funcionais%28RF%29%20-%20CDP.md)
+- [RF-06 — Resumo financeiro mensal](projeto-cdp/docs/RF/RF-06%20-%20Resumo%20financeiro%20mensal.md)
 - [Requisitos não funcionais](projeto-cdp/docs/RNF/RNF%20-%2001.%20Seguran%C3%A7a%20%26%20Autentica%C3%A7%C3%A3o.md)
-- [Casos de teste](projeto-cdp/docs/CST/)
+- [Casos de teste](projeto-cdp/docs/CT/)
 
 ## Equipe
 
