@@ -33,9 +33,8 @@ O sistema deve armazenar somente o hash da senha utilizando bcrypt, sem retornar
 
 ## Evidência
 
-![Login de usuario](./Imagens/WhatsApp%20Image%202026-12-11%20at%2023.17.17.jpeg)
-
-
+![Login de usuario](./Imagens/)
+![Login de usuario](./Imagens/)
 
 ## Resultado obtido
 
