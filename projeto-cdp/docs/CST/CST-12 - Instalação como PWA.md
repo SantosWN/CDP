@@ -35,4 +35,4 @@ O sistema deve permitir a instalação como PWA em navegadores e dispositivos co
 
 ## Resultado obtido
 
-( ) Aprovado  (x) Reprovado
+( ) Aprovado  ( ) Reprovado

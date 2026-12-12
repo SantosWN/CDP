@@ -36,4 +36,4 @@ O sistema deve registrar a despesa corretamente e apresentar a movimentação no
 
 ## Resultado obtido
 
-( ) Aprovado  ( ) Reprovado
+(x) Aprovado  ( ) Reprovado

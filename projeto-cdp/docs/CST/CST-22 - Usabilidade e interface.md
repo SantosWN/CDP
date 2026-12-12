@@ -37,4 +37,4 @@ A interface deve apresentar as informações financeiras de maneira organizada, 
 
 ## Resultado obtido
 
-( ) Aprovado  ( ) Reprovado
+(x) Aprovado  ( ) Reprovado

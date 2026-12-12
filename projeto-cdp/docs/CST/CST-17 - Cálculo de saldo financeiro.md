@@ -40,4 +40,4 @@ O mesmo cálculo deve ser respeitado durante a operação offline.
 
 ## Resultado obtido
 
-( ) Aprovado  ( ) Reprovado
+(X) Aprovado  ( ) Reprovado
