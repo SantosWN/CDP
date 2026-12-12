@@ -10,5 +10,8 @@
     "build:web": "npm run build --workspace=projeto-cdp/frontend",
     "lint": "npm run lint --workspace=projeto-cdp/frontend",
     "preview": "npm run preview --workspace=projeto-cdp/frontend"
+  },
+  "devDependencies": {
+    "@vitest/ui": "^5.1.2"
   }
 }
