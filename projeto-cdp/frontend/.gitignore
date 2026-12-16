@@ -1,2 +1,16 @@
+# Dependências 
 node_modules
-dist/
+
+# Variáveis de Ambiente e Segredos (NUNCA SUBIR) 
+.env 
+.env.local 
+.env.production 
+
+# Compilação e Logs 
+dist/ 
+build/ 
+*.log 
+
+# Banco de dados local 
+cdp_local.db 
+*.sqlite
